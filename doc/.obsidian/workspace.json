@@ -1,0 +1,237 @@
+{
+  "main": {
+    "id": "e3f73c5ca16b0f8f",
+    "type": "split",
+    "children": [
+      {
+        "id": "6fbc559b88485e3a",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "447ce15501006beb",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Contents/_🛠️ Frameworks de estrutura/🅰️ 1.Introdução ao Angular.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "🅰️ 1.Introdução ao Angular"
+            }
+          },
+          {
+            "id": "8d025f4e1599bfc8",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Contents/_🛠️ Frameworks de estrutura/🛠️ 3.Preparação do ambiente e instalação do Angular.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "🛠️ 3.Preparação do ambiente e instalação do Angular"
+            }
+          },
+          {
+            "id": "9691ded1049eb306",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Contents/_🛠️ Frameworks de estrutura/📂4. Conhecendo a estrutura do projeto Angular.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "📂4. Conhecendo a estrutura do projeto Angular"
+            }
+          }
+        ],
+        "currentTab": 2
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "ebb5d7618381d40e",
+    "type": "split",
+    "children": [
+      {
+        "id": "166a00d6becfb274",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "88b2f6c3c7a67e16",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Explorador de arquivos"
+            }
+          },
+          {
+            "id": "599b9b9ea3c02777",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Procurar"
+            }
+          },
+          {
+            "id": "5e58c9cf2e518379",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-bookmark",
+              "title": "Marcadores"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "4e425c851cf078c7",
+    "type": "split",
+    "children": [
+      {
+        "id": "68f363304a71b689",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "165e323f3a87ad36",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "Contents/_🛠️ Frameworks de estrutura/📂4. Conhecendo a estrutura do projeto Angular.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Links inversos"
+            }
+          },
+          {
+            "id": "94eacaf5dbfa8430",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "Contents/_🛠️ Frameworks de estrutura/📂4. Conhecendo a estrutura do projeto Angular.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Links de saída"
+            }
+          },
+          {
+            "id": "859276c92a3081b5",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Etiquetas"
+            }
+          },
+          {
+            "id": "5d189468bdfe9929",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "Todas as propriedades"
+            }
+          },
+          {
+            "id": "64babf3019cf9b4d",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "Contents/_🛠️ Frameworks de estrutura/📂4. Conhecendo a estrutura do projeto Angular.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Sumário"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Abrir a troca rápida": false,
+      "graph:Abrir visualização em gráfico": false,
+      "canvas:Criar novo canvas": false,
+      "daily-notes:Abrir a nota de hoje": false,
+      "templates:Inserir modelo": false,
+      "command-palette:Abrir paleta de comandos": false,
+      "bases:Criar nova base": false
+    }
+  },
+  "active": "88b2f6c3c7a67e16",
+  "lastOpenFiles": [
+    "Contents/_🛠️ Frameworks de estrutura/🛠️ 3.Preparação do ambiente e instalação do Angular.md",
+    "Contents/_🛠️ Frameworks de estrutura/📂4. Conhecendo a estrutura do projeto Angular.md",
+    "Contents/🎨 Frameworks de estilo/🎨 Introdução ao Tailwind CSS.md",
+    "Contents/_🛠️ Frameworks de estrutura/⚔️ 2.Comparação — Angular vs React vs Vue vs Next.js.md",
+    "Contents/_🛠️ Frameworks de estrutura/🅰️ 1.Introdução ao Angular.md",
+    "Contents/_🛠️ Frameworks de estrutura/Preparação do ambiente e instalação do Angular",
+    "Contents/🎨 Frameworks de estilo",
+    "Contents/_🛠️ Frameworks de estrutura",
+    "📍 Navegação.md",
+    "Contents/Introducao.mb",
+    "Contents/navigation",
+    "navigation",
+    "Contents",
+    "Conteudos"
+  ]
+}

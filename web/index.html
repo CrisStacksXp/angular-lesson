@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta
+    name="description"
+    content="Apresentação de apoio à aula introdutória de Angular: contexto, ecossistema, ambiente, estrutura do projeto e Tailwind CSS."
+  >
+  <title>Conhecendo o Angular · Angular Lesson</title>
+
+  <link rel="icon" href="assets/image/angular.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=Sora:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
+  >
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css"
+  >
+
+  <link rel="stylesheet" href="style.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="scripts/core.js" defer></script>
+  <script src="scripts/deck.js" defer></script>
+  <script src="scripts/widgets.js" defer></script>
+  <script src="scripts/inputs.js" defer></script>
+  <script src="scripts/menu.js" defer></script>
+  <script src="scripts/motion.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#deck">Ir para o conteúdo</a>
+
+  <p class="noscript-hint">
+    Ative o JavaScript para navegar em modo apresentação. Sem ele, os slides aparecem em sequência.
+  </p>
+
+  <!-- Camadas decorativas (paralax) -------------------------------------- -->
+  <div class="backdrop" aria-hidden="true">
+    <div class="backdrop__grid" data-depth="0.2"></div>
+    <div class="backdrop__mesh"></div>
+    <div class="backdrop__orb backdrop__orb--violet" data-depth="0.65"></div>
+    <div class="backdrop__orb backdrop__orb--red" data-depth="0.35"></div>
+    <div class="backdrop__vignette"></div>
+  </div>
+
+  <!-- Barra superior ------------------------------------------------------ -->
+  <header class="topbar">
+    <a class="brand" href="#/capa" aria-label="Angular Lesson — ir para a capa">
+      <img class="brand__mark" src="assets/image/angular.svg" alt="" width="22" height="22">
+      <span class="brand__name">Angular<span class="brand__accent">Lesson</span></span>
+    </a>
+
+    <p class="topbar__chapter" data-chapter-label>Abertura</p>
+
+    <div class="topbar__meta">
+      <p class="topbar__counter">
+        <span data-current>1</span>
+        <span class="topbar__slash" aria-hidden="true">/</span>
+        <span data-total>15</span>
+      </p>
+      <button
+        class="menu-button"
+        type="button"
+        aria-expanded="false"
+        aria-controls="chapter-menu"
+      >
+        <i class="ph ph-list" aria-hidden="true"></i>
+        <span class="menu-button__text">Capítulos</span>
+      </button>
+    </div>
+
+    <div
+      class="progress"
+      role="progressbar"
+      aria-label="Progresso da apresentação"
+      aria-valuemin="1"
+      aria-valuemax="15"
+      aria-valuenow="1"
+    >
+      <span class="progress__bar" data-progress></span>
+    </div>
+  </header>
+
+  <!-- Menu de capítulos --------------------------------------------------- -->
+  <div class="drawer" id="chapter-menu" hidden>
+    <button
+      class="drawer__scrim"
+      type="button"
+      tabindex="-1"
+      aria-hidden="true"
+      data-menu-close
+    ></button>
+
+    <nav class="drawer__panel" aria-label="Capítulos da aula">
+      <div class="drawer__head">
+        <p class="drawer__title">Capítulos</p>
+        <button class="drawer__close" type="button" aria-label="Fechar menu" data-menu-close>
+          <i class="ph ph-x" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <ul class="drawer__list">
+        <li>
+          <a class="drawer__link" href="#/capa" data-chapter-link="0">
+            <span>00</span> Abertura
+          </a>
+        </li>
+        <li>
+          <a class="drawer__link" href="#/angular-o-que-e" data-chapter-link="1">
+            <span>01</span> O que é Angular
+          </a>
+        </li>
+        <li>
+          <a class="drawer__link" href="#/ecossistema" data-chapter-link="2">
+            <span>02</span> Ecossistema
+          </a>
+        </li>
+        <li>
+          <a class="drawer__link" href="#/ambiente-cli" data-chapter-link="3">
+            <span>03</span> Ambiente e CLI
+          </a>
+        </li>
+        <li>
+          <a class="drawer__link" href="#/estrutura-projeto" data-chapter-link="4">
+            <span>04</span> Estrutura do projeto
+          </a>
+        </li>
+        <li>
+          <a class="drawer__link" href="#/tailwind-utility-first" data-chapter-link="5">
+            <span>05</span> Tailwind CSS
+          </a>
+        </li>
+        <li>
+          <a class="drawer__link" href="#/encerramento" data-chapter-link="6">
+            <span>06</span> Encerramento
+          </a>
+        </li>
+      </ul>
+
+      <p class="drawer__foot">Use as setas ← → para navegar entre os slides.</p>
+    </nav>
+  </div>
+
+  <!-- Deck ---------------------------------------------------------------- -->
+  <main class="deck" id="deck" tabindex="-1">
+    <!-- 01 · Capa ---------------------------------------------------------- -->
+    <section
+      class="slide slide--cover"
+      id="capa"
+      data-chapter="0"
+      data-title="Capa"
+      aria-labelledby="capa-title"
+    >
+      <div class="slide__inner cover">
+        <img
+          class="cover__watermark"
+          src="assets/image/angular.svg"
+          alt=""
+          aria-hidden="true"
+          data-depth="1.2"
+        >
+
+        <p class="badge" data-reveal>
+          <i class="ph ph-graduation-cap" aria-hidden="true"></i>
+          Aula introdutória
+        </p>
+
+        <h1 class="cover__title" id="capa-title" tabindex="-1" data-reveal>
+          Conhecendo o <span class="cover__accent">Angular</span>
+        </h1>
+
+        <p class="cover__lead" data-reveal>
+          Do primeiro contato com o framework ao primeiro projeto rodando —
+          passando por TypeScript, componentes e Tailwind CSS.
+        </p>
+
+        <div class="cover__actions" data-reveal>
+          <a class="button button--primary" href="#/roteiro" data-magnetic>
+            Começar a aula
+            <i class="ph ph-arrow-right" aria-hidden="true"></i>
+          </a>
+          <a class="button button--ghost" href="#/roteiro">Ver roteiro</a>
+        </div>
+
+        <ul class="tech-strip" aria-label="Tecnologias apresentadas na aula" data-reveal>
+          <li>
+            <img src="https://cdn.simpleicons.org/angular/DD0031" alt="" width="18" height="18">
+            Angular
+          </li>
+          <li>
+            <img src="https://cdn.simpleicons.org/typescript/3178C6" alt="" width="18" height="18">
+            TypeScript
+          </li>
+          <li>
+            <img src="https://cdn.simpleicons.org/tailwindcss/06B6D4" alt="" width="18" height="18">
+            Tailwind CSS
+          </li>
+          <li>
+            <img src="https://cdn.simpleicons.org/nodedotjs/5FA04E" alt="" width="18" height="18">
+            Node.js
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 02 · Roteiro ------------------------------------------------------- -->
+    <section
+      class="slide"
+      id="roteiro"
+      data-chapter="0"
+      data-title="Roteiro da aula"
+      aria-labelledby="roteiro-title"
+    >
+      <div class="slide__inner">
+        <p class="slide__eyebrow" data-reveal>Roteiro</p>
+        <h2 class="slide__title" id="roteiro-title" tabindex="-1" data-reveal>
+          A aula em cinco capítulos
+        </h2>
+        <p class="slide__lead" data-reveal>
+          Primeiro o contexto, depois a comparação com outras tecnologias,
+          o ambiente, a estrutura do projeto e, por fim, os estilos.
+        </p>
+
+        <ol class="agenda" data-reveal>
+          <li>
+            <a class="chapter-card" href="#/angular-o-que-e">
+              <span class="chapter-card__num">01</span>
+              <span class="chapter-card__body">
+                <span class="chapter-card__title">O que é Angular</span>
+                <span class="chapter-card__desc">Origem, evolução e quando usar o framework</span>
+              </span>
+              <span class="chapter-card__count">3 slides</span>
+              <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+            </a>
+          </li>
+          <li>
+            <a class="chapter-card" href="#/ecossistema">
+              <span class="chapter-card__num">02</span>
+              <span class="chapter-card__body">
+                <span class="chapter-card__title">Angular no ecossistema</span>
+                <span class="chapter-card__desc">Comparação com React, Vue e Next.js</span>
+              </span>
+              <span class="chapter-card__count">3 slides</span>
+              <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+            </a>
+          </li>
+          <li>
+            <a class="chapter-card" href="#/ambiente-cli">
+              <span class="chapter-card__num">03</span>
+              <span class="chapter-card__body">
+                <span class="chapter-card__title">Preparando o ambiente</span>
+                <span class="chapter-card__desc">Node.js, npm, Angular CLI e primeiro projeto</span>
+              </span>
+              <span class="chapter-card__count">2 slides</span>
+              <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+            </a>
+          </li>
+          <li>
+            <a class="chapter-card" href="#/estrutura-projeto">
+              <span class="chapter-card__num">04</span>
+              <span class="chapter-card__body">
+                <span class="chapter-card__title">Estrutura do projeto</span>
+                <span class="chapter-card__desc">Pastas, arquivos e o fluxo de inicialização</span>
+              </span>
+              <span class="chapter-card__count">2 slides</span>
+              <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+            </a>
+          </li>
+          <li>
+            <a class="chapter-card" href="#/tailwind-utility-first">
+              <span class="chapter-card__num">05</span>
+              <span class="chapter-card__body">
+                <span class="chapter-card__title">Tailwind CSS</span>
+                <span class="chapter-card__desc">Estilização por classes utilitárias no Angular</span>
+              </span>
+              <span class="chapter-card__count">2 slides</span>
+              <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+            </a>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 03 · O que é Angular ------------------------------------------------ -->
+    <section
+      class="slide slide--dense"
+      id="angular-o-que-e"
+      data-chapter="1"
+      data-title="O que é Angular"
+      aria-labelledby="angular-o-que-e-title"
+    >
+      <div class="slide__inner">
+        <p class="slide__eyebrow" data-reveal>Capítulo 1 · O que é Angular</p>
+        <h2 class="slide__title" id="angular-o-que-e-title" tabindex="-1" data-reveal>
+          Um framework completo para aplicações web
+        </h2>
+        <p class="slide__lead" data-reveal>
+          Mantido pelo Google, o Angular reúne em um só lugar as ferramentas
+          para construir interfaces, organizar dados, navegar entre páginas e
+          estruturar o código.
+        </p>
+
+        <div class="slide__body" data-reveal>
+          <p class="section-label">Sete recursos integrados</p>
+          <ul class="card-grid card-grid--4">
+            <li class="card">
+              <span class="card__icon"><i class="ph ph-puzzle-piece" aria-hidden="true"></i></span>
+              <span class="card__title">Componentização</span>
+              <span class="card__desc">A interface é dividida em partes menores e reutilizáveis.</span>
+            </li>
+            <li class="card">
+              <span class="card__icon"><i class="ph ph-code" aria-hidden="true"></i></span>
+              <span class="card__title">TypeScript</span>
+              <span class="card__desc">Linguagem principal, com tipos que ajudam a evitar erros.</span>
+            </li>
+            <li class="card">
+              <span class="card__icon"><i class="ph ph-caret-circle-up-down" aria-hidden="true"></i></span>
+              <span class="card__title">Reatividade</span>
+              <span class="card__desc">A interface acompanha as mudanças nos dados.</span>
+            </li>
+            <li class="card">
+              <span class="card__icon"><i class="ph ph-plug" aria-hidden="true"></i></span>
+              <span class="card__title">Injeção de dependências</span>
+              <span class="card__desc">Serviços compartilhados sem criar instâncias manualmente.</span>
+            </li>
+            <li class="card">
+              <span class="card__icon"><i class="ph ph-compass" aria-hidden="true"></i></span>
+              <span class="card__title">Roteamento</span>
+              <span class="card__desc">Navegação entre páginas dentro da aplicação.</span>
+            </li>
+            <li class="card">
+              <span class="card__icon"><i class="ph ph-list-checks" aria-hidden="true"></i></span>
+              <span class="card__title">Formulários</span>
+              <span class="card__desc">Ferramentas para criar e validar formulários.</span>
+            </li>
+            <li class="card">
+              <span class="card__icon"><i class="ph ph-lightning" aria-hidden="true"></i></span>
+              <span class="card__title">Performance</span>
+              <span class="card__desc">Mecanismos para otimizar renderização e execução.</span>
+            </li>
+          </ul>
+          <p class="callout">
+            <i class="ph ph-info" aria-hidden="true"></i>
+            <span><strong>Biblioteca x framework:</strong> na biblioteca, você decide quando usar suas funções. No framework, ele define a estrutura e as convenções da aplicação.</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 · AngularJS vs Angular ------------------------------------------ -->
+    <section
+      class="slide slide--dense"
+      id="angularjs-vs-angular"
+      data-chapter="1"
+      data-title="AngularJS vs Angular"
+      aria-labelledby="angularjs-vs-angular-title"
+    >
+      <div class="slide__inner">
+        <p class="slide__eyebrow" data-reveal>Capítulo 1 · O que é Angular</p>
+        <h2 class="slide__title" id="angularjs-vs-angular-title" tabindex="-1" data-reveal>
+          AngularJS não é Angular
+        </h2>
+        <p class="slide__lead" data-reveal>
+          O Angular 2, de 2016, foi uma reescrita completa do framework:
+          arquitetura baseada em componentes e TypeScript no lugar de
+          controllers e JavaScript.
+        </p>
+
+        <div class="slide__body" data-reveal>
+          <div class="split">
+            <div class="stack" data-timeline>
+              <p class="section-label">Marcos da evolução · use ← →</p>
+              <div class="timeline">
+                <button class="timeline__item is-selected" type="button" data-timeline-item="2010" aria-pressed="true">
+                  <span class="timeline__year">2010</span>
+                  <span class="timeline__event">AngularJS</span>
+                </button>
+                <button class="timeline__item" type="button" data-timeline-item="2016" aria-pressed="false">
+                  <span class="timeline__year">2016</span>
+                  <span class="timeline__event">Angular 2</span>
+                </button>
+                <button class="timeline__item" type="button" data-timeline-item="2017" aria-pressed="false">
+                  <span class="timeline__year">2017</span>
+                  <span class="timeline__event">Angular 4</span>
+                </button>
+                <button class="timeline__item" type="button" data-timeline-item="2020" aria-pressed="false">
+                  <span class="timeline__year">2020</span>
+                  <span class="timeline__event">Angular 9</span>
+                </button>
+                <button class="timeline__item" type="button" data-timeline-item="2023" aria-pressed="false">
+                  <span class="timeline__year">2023</span>
+                  <span class="timeline__event">Signals e v17</span>
+                </button>
+                <button class="timeline__item" type="button" data-timeline-item="2026" aria-pressed="false">
+                  <span class="timeline__year">2024–26</span>
+                  <span class="timeline__event">Evolução</span>
+                </button>
+              </div>
+              <div class="selector-detail" data-timeline-detail>
+                <div data-timeline-panel="2010">
+                  <p class="selector-detail__title">AngularJS (1.x)</p>
+                  <p class="selector-detail__text">Lançamento inicial, conhecido apenas como Angular.</p>
+                </div>
+                <div data-timeline-panel="2016" hidden>
+                  <p class="selector-detail__title">Angular 2</p>
+                  <p class="selector-detail__text">Reescrita completa: componentes e TypeScript.</p>
+                </div>
+                <div data-timeline-panel="2017" hidden>
+                  <p class="selector-detail__title">Angular 4</p>
+                  <p class="selector-detail__text">Melhorias de performance e tamanho dos pacotes.</p>
+                </div>
+                <div data-timeline-panel="2020" hidden>
+                  <p class="selector-detail__title">Angular 9</p>
+                  <p class="selector-detail__text">Ivy passa a ser o mecanismo padrão de compilação e renderização.</p>
+                </div>
+                <div data-timeline-panel="2023" hidden>
+                  <p class="selector-detail__title">Angular 16 e 17</p>
+                  <p class="selector-detail__text">Signals chegam como nova forma de reatividade; a v17 traz nova sintaxe de controle de fluxo.</p>
+                </div>
+                <div data-timeline-panel="2026" hidden>
+                  <p class="selector-detail__title">Angular 18 em diante</p>
+                  <p class="selector-detail__text">Mais reatividade, renderização e experiência de desenvolvimento.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <p class="section-label">Comparativo rápido</p>
+              <table class="data-table">
+                <thead>
+                  <tr><th scope="col">Característica</th><th scope="col">AngularJS</th><th scope="col">Angular</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">Lançamento</th><td>2010</td><td>2016</td></tr>
+                  <tr><th scope="row">Linguagem</th><td>JavaScript</td><td>TypeScript</td></tr>
+                  <tr><th scope="row">Arquitetura</th><td>Controllers e Scopes</td><td>Componentes</td></tr>
+                  <tr><th scope="row">Reatividade</th><td>Data binding tradicional</td><td>Signals e outros mecanismos</td></tr>
+                  <tr><th scope="row">Manutenção</th><td>Suporte encerrado</td><td>Desenvolvimento ativo</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 · Para que serve ------------------------------------------------- -->
+    <section
+      class="slide slide--dense"
+      id="para-que-serve"
+      data-chapter="1"
+      data-title="Para que serve"
+      aria-labelledby="para-que-serve-title"
+    >
+      <div class="slide__inner">
+        <p class="slide__eyebrow" data-reveal>Capítulo 1 · O que é Angular</p>
+        <h2 class="slide__title" id="para-que-serve-title" tabindex="-1" data-reveal>
+          Onde o Angular faz sentido
+        </h2>
+        <p class="slide__lead" data-reveal>
+          Aplicações grandes, com equipe, muitas funcionalidades e necessidade
+          de manter um padrão de arquitetura ao longo do crescimento.
+        </p>
+
+        <div class="slide__body" data-reveal>
+          <ul class="card-grid card-grid--4">
+            <li class="card">
+              <span class="card__icon card__icon--red"><i class="ph ph-bank" aria-hidden="true"></i></span>
+              <span class="card__title">Sistemas bancários</span>
+              <span class="card__desc">Interfaces com muitos fluxos e regras.</span>
+            </li>
+            <li class="card">
+              <span class="card__icon card__icon--amber"><i class="ph ph-shopping-cart" aria-hidden="true"></i></span>
+              <span class="card__title">Comércio eletrônico</span>
+              <span class="card__desc">Catálogos, carrinho e checkout.</span>
+            </li>
+            <li class="card">
+              <span class="card__icon"><i class="ph ph-chart-bar" aria-hidden="true"></i></span>
+              <span class="card__title">Dashboards</span>
+              <span class="card__desc">Dados, filtros e painéis administrativos.</span>
+            </li>
+            <li class="card">
+              <span class="card__icon"><i class="ph ph-buildings" aria-hidden="true"></i></span>
+              <span class="card__title">Sistemas empresariais</span>
+              <span class="card__desc">Ferramentas internas e de gestão.</span>
+            </li>
+          </ul>
+
+          <div class="panel">
+            <p class="section-label">Quando utilizar Angular</p>
+            <div class="slide__foot">
+              <span class="pill pill--amber">Muitas funcionalidades</span>
+              <span class="pill">Equipe trabalhando junto</span>
+              <span class="pill">Padrão de arquitetura</span>
+              <span class="pill">Crescimento organizado</span>
+              <span class="pill">Ferramentas integradas</span>
+            </div>
+          </div>
+
+          <p class="callout">
+            <i class="ph ph-warning" aria-hidden="true"></i>
+            <span>Para aplicações muito pequenas, a estrutura do Angular pode ser mais do que o necessário.</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 · Ecossistema ---------------------------------------------------- -->
+    <section
+      class="slide slide--dense"
+      id="ecossistema"
+      data-chapter="2"
+      data-title="Angular no ecossistema"
+      aria-labelledby="ecossistema-title"
+    >
+      <div class="slide__inner">
+        <p class="slide__eyebrow" data-reveal>Capítulo 2 · Ecossistema</p>
+        <h2 class="slide__title" id="ecossistema-title" tabindex="-1" data-reveal>
+          Quatro tecnologias, quatro propostas
+        </h2>
+        <p class="slide__lead" data-reveal>
+          Todas trabalham com componentes, mas não pertencem à mesma categoria
+          de ferramenta — e é essa diferença que define o uso de cada uma.
+        </p>
+
+        <div class="slide__body" data-reveal>
+          <ul class="card-grid card-grid--4">
+            <li class="card">
+              <img class="card__logo" src="https://cdn.simpleicons.org/angular/DD0031" alt="" aria-hidden="true">
+              <span class="card__title">Angular</span>
+              <span class="card__desc"><strong>Framework</strong> mantido pelo Google. Estrutura completa e padronizada.</span>
+            </li>
+            <li class="card">
+              <img class="card__logo" src="https://cdn.simpleicons.org/react/61DAFB" alt="" aria-hidden="true">
+              <span class="card__title">React</span>
+              <span class="card__desc"><strong>Biblioteca</strong> mantida pela Meta. Foco na interface e flexibilidade.</span>
+            </li>
+            <li class="card">
+              <img class="card__logo" src="https://cdn.simpleicons.org/vuedotjs/42B883" alt="" aria-hidden="true">
+              <span class="card__title">Vue</span>
+              <span class="card__desc"><strong>Framework progressivo</strong> da comunidade. Simplicidade e adoção gradual.</span>
+            </li>
+            <li class="card">
+              <img class="card__logo" src="https://cdn.simpleicons.org/nextdotjs/FFFFFF" alt="" aria-hidden="true">
+              <span class="card__title">Next.js</span>
+              <span class="card__desc"><strong>Framework React</strong> da Vercel. Renderização e roteamento integrados.</span>
+            </li>
+          </ul>
+          <p class="callout">
+            <i class="ph ph-info" aria-hidden="true"></i>
+            <span><strong>Atenção:</strong> React e Next.js não são concorrentes diretos. O Next.js usa o React como base e adiciona recursos para aplicações completas.</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 · Mesmo card em 4 sintaxes --------------------------------------- -->
+    <section
+      class="slide slide--dense"
+      id="comparacao-componente"
+      data-chapter="2"
+      data-title="Mesmo card em quatro sintaxes"
+      aria-labelledby="comparacao-componente-title"
+    >
+      <div class="slide__inner">
+        <p class="slide__eyebrow" data-reveal>Capítulo 2 · Ecossistema</p>
+        <h2 class="slide__title" id="comparacao-componente-title" tabindex="-1" data-reveal>
+          O mesmo card em quatro sintaxes
+        </h2>
+        <p class="slide__lead" data-reveal>
+          Um card de produto com nome e preço mostra como cada tecnologia
+          declara componentes, propriedades e template.
+        </p>
+
+        <div class="slide__body" data-reveal>
+          <div class="tabs" data-tabs>
+            <div class="tabs__list" role="tablist" aria-label="Sintaxe de cada tecnologia">
+              <button class="tab is-selected" type="button" role="tab" id="tab-angular" aria-controls="panel-angular" aria-selected="true" data-tab="angular">
+                <img src="https://cdn.simpleicons.org/angular/DD0031" alt="" aria-hidden="true"> Angular
+              </button>
+              <button class="tab" type="button" role="tab" id="tab-react" aria-controls="panel-react" aria-selected="false" tabindex="-1" data-tab="react">
+                <img src="https://cdn.simpleicons.org/react/61DAFB" alt="" aria-hidden="true"> React
+              </button>
+              <button class="tab" type="button" role="tab" id="tab-vue" aria-controls="panel-vue" aria-selected="false" tabindex="-1" data-tab="vue">
+                <img src="https://cdn.simpleicons.org/vuedotjs/42B883" alt="" aria-hidden="true"> Vue
+              </button>
+              <button class="tab" type="button" role="tab" id="tab-next" aria-controls="panel-next" aria-selected="false" tabindex="-1" data-tab="next">
+                <img src="https://cdn.simpleicons.org/nextdotjs/FFFFFF" alt="" aria-hidden="true"> Next.js
+              </button>
+            </div>
+
+            <div class="tab-panel" role="tabpanel" id="panel-angular" aria-labelledby="tab-angular" data-panel="angular">
+              <div>
+                <pre class="code-block code-block--sm" id="code-angular"><code>import { Component, input } from '@angular/core';
+
+@Component({
+  selector: 'app-product-card',
+  standalone: true,
+  template: `
+    &lt;h2&gt;{{ name() }}&lt;/h2&gt;
+    &lt;p&gt;R$ {{ price() }}&lt;/p&gt;
+  `
+})
+export class ProductCard {
+  name = input.required&lt;string&gt;();
+  price = input.required&lt;number&gt;();
+}</code></pre>
+                <div class="code-actions">
+                  <button class="copy-button" type="button" data-copy data-copy-target="#code-angular">
+                    <i class="ph ph-copy" aria-hidden="true"></i> Copiar
+                  </button>
+                </div>
+              </div>
+              <div class="tab-panel__note">
+                <p class="section-label">O que observar</p>
+                <p><strong>Estrutura própria:</strong> decorator <code>@Component</code>, <code>standalone</code> e entradas com <code>input.required()</code>.</p>
+              </div>
+            </div>
+
+            <div class="tab-panel" role="tabpanel" id="panel-react" aria-labelledby="tab-react" data-panel="react" hidden>
+              <div>
+                <pre class="code-block code-block--sm" id="code-react"><code>type ProductCardProps = {
+  name: string;
+  price: number;
+};
+
+function ProductCard({ name, price }: ProductCardProps) {
+  return (
+    &lt;div className="rounded-lg border p-4"&gt;
+      &lt;h2&gt;{name}&lt;/h2&gt;
+      &lt;p&gt;R$ {price}&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}
+
+export default ProductCard;</code></pre>
+                <div class="code-actions">
+                  <button class="copy-button" type="button" data-copy data-copy-target="#code-react">
+                    <i class="ph ph-copy" aria-hidden="true"></i> Copiar
+                  </button>
+                </div>
+              </div>
+              <div class="tab-panel__note">
+                <p class="section-label">O que observar</p>
+                <p><strong>JSX:</strong> JavaScript e estrutura visual no mesmo arquivo; as props chegam como parâmetro.</p>
+              </div>
+            </div>
+
+            <div class="tab-panel" role="tabpanel" id="panel-vue" aria-labelledby="tab-vue" data-panel="vue" hidden>
+              <div>
+                <pre class="code-block code-block--sm" id="code-vue"><code>&lt;script setup lang="ts"&gt;
+defineProps&lt;{
+  name: string;
+  price: number;
+}&gt;();
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;div class="rounded-lg border p-4"&gt;
+    &lt;h2&gt;{{ name }}&lt;/h2&gt;
+    &lt;p&gt;R$ {{ price }}&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/template&gt;</code></pre>
+                <div class="code-actions">
+                  <button class="copy-button" type="button" data-copy data-copy-target="#code-vue">
+                    <i class="ph ph-copy" aria-hidden="true"></i> Copiar
+                  </button>
+                </div>
+              </div>
+              <div class="tab-panel__note">
+                <p class="section-label">O que observar</p>
+                <p><strong>Single File Component:</strong> lógica e template ficam juntos no mesmo arquivo <code>.vue</code>.</p>
+              </div>
+            </div>
+
+            <div class="tab-panel" role="tabpanel" id="panel-next" aria-labelledby="tab-next" data-panel="next" hidden>
+              <div>
+                <pre class="code-block code-block--sm" id="code-next"><code>type ProductCardProps = {
+  name: string;
+  price: number;
+};
+
+export default function ProductCard({
+  name,
+  price
+}: ProductCardProps) {
+  return (
+    &lt;div className="rounded-lg border p-4"&gt;
+      &lt;h2&gt;{name}&lt;/h2&gt;
+      &lt;p&gt;R$ {price}&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+                <div class="code-actions">
+                  <button class="copy-button" type="button" data-copy data-copy-target="#code-next">
+                    <i class="ph ph-copy" aria-hidden="true"></i> Copiar
+                  </button>
+                </div>
+              </div>
+              <div class="tab-panel__note">
+                <p class="section-label">O que observar</p>
+                <p><strong>React dentro do Next.js:</strong> mesmo componente, integrado à arquitetura do framework.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 · Escolhendo a tecnologia ---------------------------------------- -->
+    <section
+      class="slide slide--dense"
+      id="escolhendo-tecnologia"
+      data-chapter="2"
+      data-title="Escolhendo a tecnologia"
+      aria-labelledby="escolhendo-tecnologia-title"
+    >
+      <div class="slide__inner">
+        <p class="slide__eyebrow" data-reveal>Capítulo 2 · Ecossistema</p>
+        <h2 class="slide__title" id="escolhendo-tecnologia-title" tabindex="-1" data-reveal>
+          Não existe melhor: existe a mais adequada
+        </h2>
+        <p class="slide__lead" data-reveal>
+          A escolha depende do tamanho do projeto, da equipe e do nível de
+          padronização ou flexibilidade desejado.
+        </p>
+
+        <div class="slide__body" data-reveal>
+          <div class="panel">
+            <p class="section-label">Passe o mouse ou use Tab nas colunas</p>
+            <table class="data-table matrix" data-matrix>
+              <thead>
+                <tr>
+                  <th scope="col">Característica</th>
+                  <th scope="col" role="button" tabindex="0" data-matrix-col="angular">Angular</th>
+                  <th scope="col" role="button" tabindex="0" data-matrix-col="react">React</th>
+                  <th scope="col" role="button" tabindex="0" data-matrix-col="vue">Vue</th>
+                  <th scope="col" role="button" tabindex="0" data-matrix-col="next">Next.js</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Categoria</th>
+                  <td data-col="angular">Framework</td>
+                  <td data-col="react">Biblioteca</td>
+                  <td data-col="vue">Progressivo</td>
+                  <td data-col="next">Framework React</td>
+                </tr>
+                <tr>
+                  <th scope="row">Mantido por</th>
+                  <td data-col="angular">Google</td>
+                  <td data-col="react">Meta</td>
+                  <td data-col="vue">Comunidade</td>
+                  <td data-col="next">Vercel</td>
+                </tr>
+                <tr>
+                  <th scope="row">Roteamento</th>
+                  <td data-col="angular">Integrado</td>
+                  <td data-col="react">Solução externa</td>
+                  <td data-col="vue">Vue Router</td>
+                  <td data-col="next">Integrado</td>
+                </tr>
+                <tr>
+                  <th scope="row">Estado</th>
+                  <td data-col="angular">Signals e serviços</td>
+                  <td data-col="react">Hooks e bibliotecas</td>
+                  <td data-col="vue">Composition API / Pinia</td>
+                  <td data-col="next">Recursos React</td>
+                </tr>
+                <tr>
+                  <th scope="row">Estrutura</th>
+                  <td data-col="angular">Padronizada</td>
+                  <td data-col="react">Flexível</td>
+                  <td data-col="vue">Flexível</td>
+                  <td data-col="next">Estruturada</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="slide__foot">
+            <span class="pill pill--amber">Angular · sistemas corporativos</span>
+            <span class="pill">React · flexibilidade</span>
+            <span class="pill">Vue · adoção gradual</span>
+            <span class="pill">Next.js · SSR e SSG</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09 · Ambiente e CLI ------------------------------------------------- -->
+    <section
+      class="slide slide--dense"
+      id="ambiente-cli"
+      data-chapter="3"
+      data-title="Ambiente e Angular CLI"
+      aria-labelledby="ambiente-cli-title"
+    >
+      <div class="slide__inner">
+        <p class="slide__eyebrow" data-reveal>Capítulo 3 · Ambiente</p>
+        <h2 class="slide__title" id="ambiente-cli-title" tabindex="-1" data-reveal>
+          Node.js, npm e Angular CLI
+        </h2>
+        <p class="slide__lead" data-reveal>
+          Node.js executa as ferramentas, npm gerencia os pacotes e o Angular CLI
+          cria, configura e executa projetos por meio do comando <code>ng</code>.
+        </p>
+
+        <div class="slide__body" data-reveal>
+          <div class="pipeline" aria-label="Pipeline do ambiente">
+            <div class="pipeline__node">
+              <img src="https://cdn.simpleicons.org/nodedotjs/5FA04E" alt="" aria-hidden="true">
+              <span>Node.js</span>
+            </div>
+            <span class="pipeline__arrow" aria-hidden="true">→</span>
+            <div class="pipeline__node">
+              <img src="https://cdn.simpleicons.org/npm/CB3833" alt="" aria-hidden="true">
+              <span>npm</span>
+            </div>
+            <span class="pipeline__arrow" aria-hidden="true">→</span>
+            <div class="pipeline__node">
+              <img src="https://cdn.simpleicons.org/angular/DD0031" alt="" aria-hidden="true">
+              <span>Angular CLI</span>
+            </div>
+            <span class="pipeline__arrow" aria-hidden="true">→</span>
+            <div class="pipeline__node">
+              <i class="ph ph-folder-open" aria-hidden="true" style="color: var(--violet-soft)"></i>
+              <span>Projeto</span>
+            </div>
+          </div>
+
+          <div class="split">
+            <div>
+              <p class="section-label">Verificando e instalando</p>
+              <div class="terminal">
+                <div class="terminal__bar" aria-hidden="true">
+                  <span class="terminal__dot"></span>
+                  <span class="terminal__dot"></span>
+                  <span class="terminal__dot"></span>
+                  <span class="terminal__title">terminal</span>
+                </div>
+                <p class="terminal__line"><span class="terminal__prompt">$</span><span class="terminal__command">node -v</span></p>
+                <p class="terminal__line terminal__output">→ versão do Node.js instalada</p>
+                <p class="terminal__line"><span class="terminal__prompt">$</span><span class="terminal__command">npm -v</span></p>
+                <p class="terminal__line terminal__output">→ versão do npm instalada</p>
+                <p class="terminal__line"><span class="terminal__prompt">$</span><span class="terminal__command">npm install -g @angular/cli</span></p>
+                <p class="terminal__line"><span class="terminal__prompt">$</span><span class="terminal__command">ng version</span></p>
+                <p class="terminal__line terminal__output">→ versões do CLI e das dependências</p>
+              </div>
+              <div class="code-actions">
+                <button class="copy-button" type="button" data-copy data-copy-text="node -v&#10;npm -v&#10;npm install -g @angular/cli&#10;ng version">
+                  <i class="ph ph-copy" aria-hidden="true"></i> Copiar comandos
+                </button>
+              </div>
+            </div>
+
+            <div class="panel">
+              <p class="section-label">O que a CLI faz</p>
+              <div class="slide__foot">
+                <span class="pill">Cria projetos</span>
+                <span class="pill">Gera componentes</span>
+                <span class="pill">Cria serviços</span>
+                <span class="pill">Executa a aplicação</span>
+                <span class="pill">Compila o projeto</span>
+                <span class="pill">Executa testes</span>
+              </div>
+              <p class="callout" style="margin-top: 0.6rem">
+                <i class="ph ph-warning" aria-hidden="true"></i>
+                <span>Confira a compatibilidade oficial antes de escolher a versão do Node.js.</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 · Criando e rodando ---------------------------------------------- -->
+    <section
+      class="slide slide--dense"
+      id="criando-rodando"
+      data-chapter="3"
+      data-title="Criando e executando o projeto"
+      aria-labelledby="criando-rodando-title"
+    >
+      <div class="slide__inner">
+        <p class="slide__eyebrow" data-reveal>Capítulo 3 · Ambiente</p>
+        <h2 class="slide__title" id="criando-rodando-title" tabindex="-1" data-reveal>
+          Do comando à primeira execução
+        </h2>
+        <p class="slide__lead" data-reveal>
+          <code>ng new</code> cria o projeto, <code>ng serve</code> inicia o
+          servidor em <code>localhost:4200</code> e o Angular atualiza o
+          navegador a cada alteração salva.
+        </p>
+
+        <div class="slide__body" data-reveal>
+          <div class="split">
+            <div>
+              <p class="section-label">Primeiro projeto</p>
+              <div class="terminal">
+                <div class="terminal__bar" aria-hidden="true">
+                  <span class="terminal__dot"></span>
+                  <span class="terminal__dot"></span>
+                  <span class="terminal__dot"></span>
+                  <span class="terminal__title">terminal</span>
+                </div>
+                <p class="terminal__line"><span class="terminal__prompt">$</span><span class="terminal__command">ng new angular-demo</span></p>
+                <p class="terminal__line terminal__comment">  Routing: Yes · Stylesheet: CSS · SSR: No</p>
+                <p class="terminal__line"><span class="terminal__prompt">$</span><span class="terminal__command">cd angular-demo</span></p>
+                <p class="terminal__line"><span class="terminal__prompt">$</span><span class="terminal__command">ng serve --open</span></p>
+                <p class="terminal__line terminal__output">  http://localhost:4200</p>
+                <p class="terminal__line terminal__comment">  salvar arquivo → recompilar → atualizar o navegador</p>
+              </div>
+              <div class="code-actions">
+                <button class="copy-button" type="button" data-copy data-copy-text="ng new angular-demo&#10;cd angular-demo&#10;ng serve --open">
+                  <i class="ph ph-copy" aria-hidden="true"></i> Copiar sequência
+                </button>
+              </div>
+            </div>
+
+            <div class="panel">
+              <p class="section-label">Comandos essenciais</p>
+              <table class="data-table">
+                <tbody>
+                  <tr><th scope="row">ng new nome</th><td>Cria um projeto</td></tr>
+                  <tr><th scope="row">ng serve</th><td>Executa a aplicação</td></tr>
+                  <tr><th scope="row">ng g component nome</th><td>Gera um componente</td></tr>
+                  <tr><th scope="row">ng g service nome</th><td>Gera um serviço</td></tr>
+                  <tr><th scope="row">ng build</th><td>Compila o projeto</td></tr>
+                  <tr><th scope="row">ng test</th><td>Executa os testes</td></tr>
+                </tbody>
+              </table>
+              <p class="callout" style="margin-top: 0.6rem">
+                <i class="ph ph-info" aria-hidden="true"></i>
+                <span>Mais adiante: <code>ng add tailwindcss</code> configura os estilos no capítulo 5.</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11 · Estrutura do projeto ------------------------------------------- -->
+    <section
+      class="slide slide--dense"
+      id="estrutura-projeto"
+      data-chapter="4"
+      data-title="Estrutura do projeto"
+      aria-labelledby="estrutura-projeto-title"
+    >
+      <div class="slide__inner">
+        <p class="slide__eyebrow" data-reveal>Capítulo 4 · Estrutura do projeto</p>
+        <h2 class="slide__title" id="estrutura-projeto-title" tabindex="-1" data-reveal>
+          Onde cada responsabilidade mora
+        </h2>
+        <p class="slide__lead" data-reveal>
+          A pasta <code>src/</code> concentra o código da aplicação. Dentro dela,
+          <code>app/</code> reúne o componente raiz, configurações e rotas.
+        </p>
+
+        <div class="slide__body" data-reveal>
+          <p class="section-label">Selecione um arquivo para ver sua função · use ← →</p>
+          <div class="file-tree" data-file-tree>
+            <div class="file-tree__list">
+              <button class="file-tree__item is-selected" type="button" data-file="src" aria-pressed="true">
+                <i class="ph ph-folder" aria-hidden="true"></i> src/
+              </button>
+              <button class="file-tree__item file-tree__item--depth-1" type="button" data-file="app" aria-pressed="false">
+                <i class="ph ph-folder" aria-hidden="true"></i> app/
+              </button>
+              <button class="file-tree__item file-tree__item--depth-2" type="button" data-file="app.ts" aria-pressed="false">
+                <i class="ph ph-code" aria-hidden="true"></i> app.ts
+              </button>
+              <button class="file-tree__item file-tree__item--depth-2" type="button" data-file="app.html" aria-pressed="false">
+                <i class="ph ph-code" aria-hidden="true"></i> app.html
+              </button>
+              <button class="file-tree__item file-tree__item--depth-2" type="button" data-file="app.css" aria-pressed="false">
+                <i class="ph ph-code" aria-hidden="true"></i> app.css
+              </button>
+              <button class="file-tree__item file-tree__item--depth-2" type="button" data-file="app.config.ts" aria-pressed="false">
+                <i class="ph ph-code" aria-hidden="true"></i> app.config.ts
+              </button>
+              <button class="file-tree__item file-tree__item--depth-2" type="button" data-file="app.routes.ts" aria-pressed="false">
+                <i class="ph ph-code" aria-hidden="true"></i> app.routes.ts
+              </button>
+              <button class="file-tree__item file-tree__item--depth-1" type="button" data-file="index.html" aria-pressed="false">
+                <i class="ph ph-code" aria-hidden="true"></i> index.html
+              </button>
+              <button class="file-tree__item file-tree__item--depth-1" type="button" data-file="main.ts" aria-pressed="false">
+                <i class="ph ph-code" aria-hidden="true"></i> main.ts
+              </button>
+              <button class="file-tree__item file-tree__item--depth-1" type="button" data-file="styles.css" aria-pressed="false">
+                <i class="ph ph-code" aria-hidden="true"></i> styles.css
+              </button>
+              <button class="file-tree__item" type="button" data-file="angular.json" aria-pressed="false">
+                <i class="ph ph-gear" aria-hidden="true"></i> angular.json
+              </button>
+              <button class="file-tree__item" type="button" data-file="package.json" aria-pressed="false">
+                <i class="ph ph-package" aria-hidden="true"></i> package.json
+              </button>
+            </div>
+
+            <div class="selector-detail" data-file-detail>
+              <div data-file-panel="src">
+                <p class="selector-detail__title">src/</p>
+                <p class="selector-detail__text">Código-fonte principal da aplicação — é onde passamos a maior parte do tempo.</p>
+              </div>
+              <div data-file-panel="app" hidden>
+                <p class="selector-detail__title">src/app/</p>
+                <p class="selector-detail__text">Componentes, serviços, modelos e demais funcionalidades da aplicação.</p>
+              </div>
+              <div data-file-panel="app.ts" hidden>
+                <p class="selector-detail__title">app.ts</p>
+                <p class="selector-detail__text">Classe TypeScript com a lógica e os dados do componente raiz.</p>
+              </div>
+              <div data-file-panel="app.html" hidden>
+                <p class="selector-detail__title">app.html</p>
+                <p class="selector-detail__text">Template com a estrutura visual do componente principal.</p>
+              </div>
+              <div data-file-panel="app.css" hidden>
+                <p class="selector-detail__title">app.css</p>
+                <p class="selector-detail__text">Estilos específicos do componente raiz.</p>
+              </div>
+              <div data-file-panel="app.config.ts" hidden>
+                <p class="selector-detail__title">app.config.ts</p>
+                <p class="selector-detail__text">Configurações aplicadas na inicialização da aplicação.</p>
+              </div>
+              <div data-file-panel="app.routes.ts" hidden>
+                <p class="selector-detail__title">app.routes.ts</p>
+                <p class="selector-detail__text">Definição das rotas e da navegação entre páginas.</p>
+              </div>
+              <div data-file-panel="index.html" hidden>
+                <p class="selector-detail__title">index.html</p>
+                <p class="selector-detail__text">Documento inicial carregado pelo navegador, com o elemento <code>&lt;app-root&gt;</code>.</p>
+              </div>
+              <div data-file-panel="main.ts" hidden>
+                <p class="selector-detail__title">main.ts</p>
+                <p class="selector-detail__text">Ponto de entrada: importa o App e chama <code>bootstrapApplication()</code>.</p>
+              </div>
+              <div data-file-panel="styles.css" hidden>
+                <p class="selector-detail__title">styles.css</p>
+                <p class="selector-detail__text">Estilos globais compartilhados pelos componentes.</p>
+              </div>
+              <div data-file-panel="angular.json" hidden>
+                <p class="selector-detail__title">angular.json</p>
+                <p class="selector-detail__text">Configurações do CLI: build, estilos, assets e ambiente de desenvolvimento.</p>
+              </div>
+              <div data-file-panel="package.json" hidden>
+                <p class="selector-detail__title">package.json</p>
+                <p class="selector-detail__text">Dependências e scripts do projeto, como <code>npm start</code>.</p>
+              </div>
+            </div>
+          </div>
+          <p class="slide__foot">
+            <i class="ph ph-info" aria-hidden="true"></i>
+            A estrutura pode variar conforme a versão do CLI e as opções escolhidas na criação.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12 · Bootstrap ------------------------------------------------------ -->
+    <section
+      class="slide slide--dense"
+      id="bootstrap"
+      data-chapter="4"
+      data-title="Como a aplicação inicia"
+      aria-labelledby="bootstrap-title"
+    >
+      <div class="slide__inner">
+        <p class="slide__eyebrow" data-reveal>Capítulo 4 · Estrutura do projeto</p>
+        <h2 class="slide__title" id="bootstrap-title" tabindex="-1" data-reveal>
+          Do index.html ao componente App
+        </h2>
+        <p class="slide__lead" data-reveal>
+          O navegador carrega o HTML, o <code>main.ts</code> inicializa o Angular
+          e o componente raiz é renderizado dentro de <code>&lt;app-root&gt;</code>.
+        </p>
+
+        <div class="slide__body" data-reveal>
+          <div class="split">
+            <div class="stack" data-flow>
+              <p class="section-label">Fluxo de inicialização · use ← →</p>
+              <div class="flow">
+                <button class="flow__step is-selected" type="button" data-flow-step="browser" aria-pressed="true">
+                  <span class="flow__index">1</span>
+                  <span class="flow__name">Navegador</span>
+                </button>
+                <button class="flow__step" type="button" data-flow-step="html" aria-pressed="false">
+                  <span class="flow__index">2</span>
+                  <span class="flow__name">index.html</span>
+                </button>
+                <button class="flow__step" type="button" data-flow-step="main" aria-pressed="false">
+                  <span class="flow__index">3</span>
+                  <span class="flow__name">main.ts</span>
+                </button>
+                <button class="flow__step" type="button" data-flow-step="bootstrap" aria-pressed="false">
+                  <span class="flow__index">4</span>
+                  <span class="flow__name">bootstrap()</span>
+                </button>
+                <button class="flow__step" type="button" data-flow-step="app" aria-pressed="false">
+                  <span class="flow__index">5</span>
+                  <span class="flow__name">App</span>
+                </button>
+                <button class="flow__step" type="button" data-flow-step="view" aria-pressed="false">
+                  <span class="flow__index">6</span>
+                  <span class="flow__name">Interface</span>
+                </button>
+              </div>
+              <div class="selector-detail" data-flow-detail>
+                <div data-flow-panel="browser">
+                  <p class="selector-detail__title">1. Navegador</p>
+                  <p class="selector-detail__text">Solicita e carrega a aplicação.</p>
+                </div>
+                <div data-flow-panel="html" hidden>
+                  <p class="selector-detail__title">2. index.html</p>
+                  <p class="selector-detail__text">Fornece a estrutura inicial e o elemento <code>&lt;app-root&gt;</code>.</p>
+                </div>
+                <div data-flow-panel="main" hidden>
+                  <p class="selector-detail__title">3. main.ts</p>
+                  <p class="selector-detail__text">Ponto de entrada que importa o componente App e as configurações.</p>
+                </div>
+                <div data-flow-panel="bootstrap" hidden>
+                  <p class="selector-detail__title">4. bootstrapApplication()</p>
+                  <p class="selector-detail__text">Inicializa o componente raiz e aplica as configurações necessárias.</p>
+                </div>
+                <div data-flow-panel="app" hidden>
+                  <p class="selector-detail__title">5. Componente App</p>
+                  <p class="selector-detail__text">Reúne dados, comportamentos e o template principal.</p>
+                </div>
+                <div data-flow-panel="view" hidden>
+                  <p class="selector-detail__title">6. Interface renderizada</p>
+                  <p class="selector-detail__text">O Angular apresenta o resultado dentro da página.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="stack">
+              <p class="section-label">src/main.ts</p>
+              <pre class="code-block code-block--sm" id="code-bootstrap"><code>import { bootstrapApplication } from '@angular/platform-browser';
+
+import { appConfig } from './app/app.config';
+import { App } from './app/app';
+
+bootstrapApplication(App, appConfig)
+  .catch((error) =&gt; console.error(error));</code></pre>
+              <div class="code-actions">
+                <button class="copy-button" type="button" data-copy data-copy-target="#code-bootstrap">
+                  <i class="ph ph-copy" aria-hidden="true"></i> Copiar
+                </button>
+              </div>
+              <p class="panel__text">TypeScript controla os dados, HTML define a estrutura e CSS cuida da aparência.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13 · Tailwind: utility-first ---------------------------------------- -->
+    <section
+      class="slide slide--dense"
+      id="tailwind-utility-first"
+      data-chapter="5"
+      data-title="Tailwind: utility-first"
+      aria-labelledby="tailwind-utility-first-title"
+    >
+      <div class="slide__inner">
+        <p class="slide__eyebrow" data-reveal>Capítulo 5 · Tailwind CSS</p>
+        <h2 class="slide__title" id="tailwind-utility-first-title" tabindex="-1" data-reveal>
+          Estilizar com classes utilitárias
+        </h2>
+        <p class="slide__lead" data-reveal>
+          Em vez de criar uma classe CSS para cada elemento, o Tailwind combina
+          pequenas classes que representam propriedades específicas — e continua
+          sendo CSS.
+        </p>
+
+        <div class="slide__body" data-reveal>
+          <div class="comparator">
+            <div class="comparator__col">
+              <p class="comparator__head comparator__head--red">
+                <i class="ph ph-brackets-curly" aria-hidden="true"></i> CSS tradicional
+              </p>
+              <pre class="code-block code-block--sm"><code>.card {
+  background-color: white;
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px #00000020;
+}</code></pre>
+              <p class="panel__text">Uma regra nova é escrita para cada componente.</p>
+            </div>
+            <div class="comparator__col comparator__col--accent">
+              <p class="comparator__head">
+                <img src="assets/image/tailwind.svg" alt="" aria-hidden="true" width="16" height="16">
+                Tailwind CSS
+              </p>
+              <pre class="code-block code-block--sm"><code>&lt;div class="bg-white p-6
+            rounded-xl shadow-md"&gt;
+  Meu primeiro card
+&lt;/div&gt;</code></pre>
+              <p class="panel__text">Classes utilitárias aplicadas direto no HTML.</p>
+            </div>
+          </div>
+
+          <p class="section-label">Resultado: o mesmo card</p>
+          <div class="demo-card" style="max-width: 22rem">
+            <strong>Meu primeiro card</strong>
+            <span>white · p-6 · rounded-xl · shadow-md</span>
+          </div>
+
+          <p class="callout">
+            <i class="ph ph-info" aria-hidden="true"></i>
+            <span><strong>Tailwind não substitui o CSS.</strong> Ele oferece outra forma de escrever e organizar a estilização.</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 14 · Tailwind na prática -------------------------------------------- -->
+    <section
+      class="slide slide--dense"
+      id="tailwind-pratica"
+      data-chapter="5"
+      data-title="Tailwind na prática"
+      aria-labelledby="tailwind-pratica-title"
+    >
+      <div class="slide__inner">
+        <p class="slide__eyebrow" data-reveal>Capítulo 5 · Tailwind CSS</p>
+        <h2 class="slide__title" id="tailwind-pratica-title" tabindex="-1" data-reveal>
+          Classes, breakpoints e integração
+        </h2>
+        <p class="slide__lead" data-reveal>
+          Os prefixos <code>sm:</code>, <code>md:</code> e <code>lg:</code> adaptam
+          o layout ao tamanho da tela, e o Tailwind entra no Angular com um comando.
+        </p>
+
+        <div class="slide__body" data-reveal>
+          <p class="section-label">Classes utilitárias mais comuns</p>
+          <ul class="utility-grid">
+            <li class="utility"><span class="utility__class">bg-blue-500</span><span class="utility__meaning">cor de fundo</span></li>
+            <li class="utility"><span class="utility__class">text-white</span><span class="utility__meaning">cor do texto</span></li>
+            <li class="utility"><span class="utility__class">text-xl</span><span class="utility__meaning">tamanho da fonte</span></li>
+            <li class="utility"><span class="utility__class">font-bold</span><span class="utility__meaning">peso da fonte</span></li>
+            <li class="utility"><span class="utility__class">p-4 / m-4</span><span class="utility__meaning">espaçamento</span></li>
+            <li class="utility"><span class="utility__class">rounded-lg</span><span class="utility__meaning">bordas arredondadas</span></li>
+            <li class="utility"><span class="utility__class">flex / grid</span><span class="utility__meaning">display</span></li>
+            <li class="utility"><span class="utility__class">shadow-md</span><span class="utility__meaning">sombra</span></li>
+            <li class="utility"><span class="utility__class">hover:</span><span class="utility__meaning">estado do mouse</span></li>
+            <li class="utility"><span class="utility__class">focus:</span><span class="utility__meaning">estado do foco</span></li>
+          </ul>
+
+          <div class="split">
+            <div class="breakpoints" data-breakpoints>
+              <p class="section-label">Simulador de breakpoint · prefixo mínimo</p>
+              <div class="breakpoints__controls" role="group" aria-label="Largura da tela">
+                <button class="breakpoint-button is-selected" type="button" data-bp="sm" data-label="sm: a partir de telas pequenas" aria-pressed="true">sm</button>
+                <button class="breakpoint-button" type="button" data-bp="md" data-label="md: a partir de telas médias" aria-pressed="false">md</button>
+                <button class="breakpoint-button" type="button" data-bp="lg" data-label="lg: a partir de telas grandes" aria-pressed="false">lg</button>
+                <button class="breakpoint-button" type="button" data-bp="xl" data-label="xl: telas extra grandes" aria-pressed="false">xl</button>
+              </div>
+              <div class="breakpoints__stage">
+                <div class="breakpoints__preview" data-bp-preview data-width="sm">
+                  <strong>w-full md:w-1/2 lg:w-1/3</strong>
+                  <span data-bp-label>sm: a partir de telas pequenas</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="stack">
+              <p class="section-label">Integração com Angular</p>
+              <pre class="code-block code-block--sm" id="code-tailwind"><code>ng add tailwindcss</code></pre>
+              <div class="code-actions">
+                <button class="copy-button" type="button" data-copy data-copy-target="#code-tailwind">
+                  <i class="ph ph-copy" aria-hidden="true"></i> Copiar
+                </button>
+              </div>
+              <p class="panel__text">O comando instala dependências, configura o PostCSS e adiciona a importação dos estilos.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 15 · Encerramento ---------------------------------------------------- -->
+    <section
+      class="slide"
+      id="encerramento"
+      data-chapter="6"
+      data-title="Encerramento"
+      aria-labelledby="encerramento-title"
+    >
+      <div class="slide__inner">
+        <p class="slide__eyebrow" data-reveal>Encerramento</p>
+        <h2 class="slide__title" id="encerramento-title" tabindex="-1" data-reveal>
+          O que levamos desta aula
+        </h2>
+        <p class="slide__lead" data-reveal>
+          Um framework completo, um ecossistema de possibilidades e um projeto
+          Angular pronto para receber os primeiros componentes.
+        </p>
+
+        <ul class="recap" data-reveal>
+          <li><i class="ph ph-check-circle" aria-hidden="true"></i> Angular é um framework frontend mantido pelo Google.</li>
+          <li><i class="ph ph-check-circle" aria-hidden="true"></i> AngularJS e Angular são tecnologias diferentes.</li>
+          <li><i class="ph ph-check-circle" aria-hidden="true"></i> Cada tecnologia do ecossistema tem uma proposta.</li>
+          <li><i class="ph ph-check-circle" aria-hidden="true"></i> O Angular CLI cria, executa e organiza o projeto.</li>
+          <li><i class="ph ph-check-circle" aria-hidden="true"></i> <code>src/app/</code> concentra a aplicação.</li>
+          <li><i class="ph ph-check-circle" aria-hidden="true"></i> Tailwind estiliza com classes utilitárias.</li>
+        </ul>
+
+        <div class="next-steps" data-reveal>
+          <p class="next-steps__label">Próximas etapas da documentação</p>
+          <ul>
+            <li>Criando o primeiro componente</li>
+            <li>Services e injeção de dependências</li>
+            <li>Rotas e navegação</li>
+            <li>Formulários</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Controles ------------------------------------------------------------ -->
+  <footer class="controls" aria-label="Controles de navegação">
+    <button class="nav-button" type="button" data-nav="prev" aria-label="Slide anterior">
+      <i class="ph ph-arrow-left" aria-hidden="true"></i>
+    </button>
+
+    <div class="dots" data-dots role="group" aria-label="Ir para um slide"></div>
+
+    <button class="nav-button" type="button" data-nav="next" aria-label="Próximo slide">
+      <i class="ph ph-arrow-right" aria-hidden="true"></i>
+    </button>
+  </footer>
+</body>
+</html>

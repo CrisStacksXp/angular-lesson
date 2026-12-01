@@ -1,0 +1,14 @@
+/* ==========================================================================
+   Angular Lesson — entrada dos estilos
+
+   A ordem dos @imports é parte da arquitetura: tokens → base → shell →
+   componentes → slides → responsividade. Não altere a ordem sem revisar
+   as cascas de especificidade.
+   ========================================================================== */
+
+@import './tokens.css';
+@import './styles/base.css';
+@import './styles/shell.css';
+@import './styles/components.css';
+@import './styles/slides.css';
+@import './styles/responsive.css';
